@@ -1,0 +1,68 @@
+schema_version: 1
+catalog_name: MAS Competition Skills
+rules:
+  source: first_party_clean_room
+  encrypted_assets: excluded
+  unlicensed_mirrors: excluded
+  fonts: system_or_explicitly_licensed
+mandatory:
+  - assets-inventory
+  - comp-prob-analysis
+  - comp-modeling
+  - comp-code
+  - analyze-results
+  - result-to-claim
+  - paper-plan
+  - paper-figure
+  - paper-figure-html
+  - paper-write
+  - paper-compile
+  - quality-check
+  - research-lit
+  - arxiv
+  - format-profile
+conditional:
+  comp-stats-topic: statistical_template
+  docx-template-map: docx_reference_template
+  docx-format-check: docx_output
+  paper-write-docx: docx_output
+  literature-review: citation_coverage_insufficient
+  comm-lit-review: communications_domain
+  novelty-check: novelty_claim
+  proof-writer: proof_obligation
+  ablation-planner: ablation_claim
+  experiment-plan: experiment_matrix
+  run-experiment: approved_local_experiment
+  monitor-experiment: asynchronous_experiment
+  training-check: training_metrics
+  dse-loop: design_space
+  paper-illustration: method_illustration
+  mermaid-diagram: mermaid_output
+  auto-review-loop: blocking_review_issues
+  auto-paper-improvement-loop: paper_improvement_enabled
+deterministic_tools:
+  - assets-inventory
+  - data-profile
+  - json-path-summary
+  - result-statistics
+  - document-quota
+  - latex-compile
+  - latex-preprocess
+  - docx-format-profile
+  - image-integrity
+  - doi-metadata
+  - experiment-status
+  - result-to-claim-mechanical
+excluded:
+  - patents
+  - course-reports
+  - software-development
+  - humanities-writing
+  - grant-proposal
+  - feishu-notify
+  - pixel-art
+  - paper-poster
+  - paper-slides
+  - rebuttal
+  - robot-topic
+  - external-gpu-deployment

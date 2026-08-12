@@ -1,0 +1,29 @@
+{
+  "name": "auto-modeling",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Independent mathematical modeling competition workflow desktop application",
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev": "concurrently -k \"pnpm dev:api\" \"pnpm dev:web\" \"pnpm dev:desktop\"",
+    "dev:api": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-api.ps1",
+    "dev:web": "pnpm --dir apps/web dev",
+    "dev:desktop": "wait-on tcp:5173 tcp:17831 && pnpm --dir apps/desktop dev",
+    "build": "pnpm build:skills && pnpm build:agent-host && pnpm build:web && pnpm build:desktop",
+    "build:skills": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (./scripts/python-path.ps1) ./scripts/build-skill-catalog.py\"",
+    "build:agent-host": "pnpm --dir apps/agent-host build",
+    "build:web": "pnpm --dir apps/web build",
+    "build:desktop": "pnpm --dir apps/desktop build",
+    "test": "pnpm test:agent-host && pnpm test:api && pnpm test:web",
+    "test:agent-host": "pnpm --dir apps/agent-host build && pnpm --dir apps/agent-host test",
+    "test:api": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-api.ps1",
+    "test:web": "pnpm --dir apps/web test",
+    "test:e2e": "pnpm exec playwright test",
+    "package": "pnpm --dir apps/desktop package"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.1",
+    "concurrently": "^9.2.0",
+    "wait-on": "^8.0.4"
+  }
+}

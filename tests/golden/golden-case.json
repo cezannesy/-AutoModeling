@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "case_id": "cumcm-2024-c",
+  "template": "comp_cumcm",
+  "title": "2024 国赛 C 题 - 农作物的种植策略",
+  "source": {
+    "landing_page": "https://www.mcm.edu.cn/html_cn/node/a0c1fb5c31d43551f08cd8ad16870444.html",
+    "archive_url": "https://www.mcm.edu.cn/upload_cn/node/725/pmkWxf8H9cfe9984c1a1a5b1263e5dd3b5596ed5.zip",
+    "archive_sha256": "38d9effcede947354f9e9a9c2b4fc68947d83a77c2ff75737e9a662888158726",
+    "archive_prefix": "CUMCM2024Problems/C题/",
+    "required_members": [
+      "C题.pdf",
+      "附件1.xlsx",
+      "附件2.xlsx",
+      "附件3/result1_1.xlsx",
+      "附件3/result1_2.xlsx",
+      "附件3/result2.xlsx"
+    ]
+  },
+  "params": {
+    "problem_id": "C",
+    "output_format": "pdf",
+    "flowchart_engine": "html",
+    "validation_mode": "strict",
+    "skip_improvement_loop": false,
+    "improvement_rounds": 2,
+    "checkpoint_timeout_seconds": 600,
+    "max_pages": 30
+  },
+  "enable_checkpoints": true,
+  "expected_ordinary_checkpoints": 4,
+  "minimum_improvement_rounds": 1,
+  "minimum_verified_citations": 1,
+  "expected_steps": [
+    "comp-prob-analysis",
+    "comp-modeling",
+    "comp-code",
+    "paper-figure",
+    "paper-figure-html",
+    "comp-paper-zh",
+    "comp-compile-zh",
+    "auto-paper-improvement-loop"
+  ],
+  "required_outputs": [
+    "PROBLEM_ANALYSIS.md",
+    "MODELING_REPORT.md",
+    "code/main.py",
+    "RESULTS.md",
+    "figures/all_results.json",
+    "figures/latex_includes.tex",
+    "figures/FIGURE_MANIFEST.md",
+    "TABLE_DATA_CHECKLIST.md",
+    "PAPER_DATA_CHECKLIST.md",
+    "paper/main.tex",
+    "paper/main.pdf",
+    "paper/COMPILE_REPORT.md",
+    "paper/PAPER_IMPROVEMENT_LOG.md",
+    "CITATION_VERIFICATION_REPORT.md"
+  ],
+  "minimum_output_bytes": {
+    "PROBLEM_ANALYSIS.md": 1500,
+    "MODELING_REPORT.md": 2000,
+    "code/main.py": 1000,
+    "RESULTS.md": 500,
+    "figures/all_results.json": 20,
+    "figures/latex_includes.tex": 100,
+    "figures/FIGURE_MANIFEST.md": 100,
+    "TABLE_DATA_CHECKLIST.md": 100,
+    "PAPER_DATA_CHECKLIST.md": 100,
+    "paper/main.tex": 10000,
+    "paper/main.pdf": 30000,
+    "paper/COMPILE_REPORT.md": 200,
+    "paper/PAPER_IMPROVEMENT_LOG.md": 100,
+    "CITATION_VERIFICATION_REPORT.md": 100
+  },
+  "maximum_runtime_seconds": 21600
+}

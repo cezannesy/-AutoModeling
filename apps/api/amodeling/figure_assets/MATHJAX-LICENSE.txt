@@ -1,0 +1,2 @@
+MathJax v3.2.2 — Apache License 2.0 — https://github.com/mathjax/MathJax
+Bundled tex-svg.js (self-contained SVG output, offline).

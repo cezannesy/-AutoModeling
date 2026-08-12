@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "catalog_origin": "mas_clean_room",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "license_file": "../../../../LICENSE",
+  "encrypted_payloads_included": false,
+  "unlicensed_mirror_content_included": false,
+  "third_party_fonts_included": false,
+  "unaudited_executables_included": false,
+  "notes": "External audit records describe behavioral references only. The production Markdown Skills are first-party MAS implementations."
+}

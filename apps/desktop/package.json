@@ -1,0 +1,100 @@
+{
+  "name": "@mas/desktop",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development electron .",
+    "build": "tsc -p tsconfig.json && esbuild src/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload.cjs",
+    "package": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "cross-env": "^7.0.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  },
+  "build": {
+    "npmRebuild": false,
+    "appId": "studio.amodeling",
+    "productName": "AModeling",
+    "artifactName": "AModeling-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "../../release"
+    },
+    "electronDist": "../../node_modules/.pnpm/electron@37.10.3/node_modules/electron/dist",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../api",
+        "to": "api",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!tests/**",
+          "!**/.env",
+          "!**/.env.*",
+          "!**/*.db",
+          "!**/*.db-shm",
+          "!**/*.db-wal",
+          "!**/.mas/**"
+        ]
+      },
+      {
+        "from": "../web/dist",
+        "to": "web/dist"
+      },
+      {
+        "from": "../../build-cache/agent-host-deploy",
+        "to": "agent-host",
+        "filter": [
+          "dist/**/*",
+          "package.json"
+        ]
+      },
+      {
+        "from": "../../build-cache/agent-host-deploy/node_modules",
+        "to": "agent-host/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../../resources/templates",
+        "to": "templates"
+      },
+      {
+        "from": "../../build-cache/skill-catalog",
+        "to": "catalogs/current"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "compression": "store",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

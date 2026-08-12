@@ -1,0 +1,9 @@
+AModeling MAS Skills License Notice
+
+The MAS Skill source files in this directory are first-party clean-room
+implementations for AModeling. They are licensed under the repository-root
+PolyForm Noncommercial License 1.0.0 (../../../../LICENSE).
+
+They do not include encrypted payloads, unlicensed mirror contents,
+third-party fonts, or unaudited executable assets. Any retained third-party
+reference material remains subject to its own license and notice.
